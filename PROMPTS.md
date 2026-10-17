@@ -36,7 +36,7 @@ acromion peak ~85, arm ~30, pelvis ~65, thighs ~40 — for LEFT_SIDE (load hugs
 the left edge), RIGHT_SIDE, SUPINE (symmetric), EMPTY. Posture transitions
 blend blob positions over 6 s with extra turbulence noise. Sensor noise ±1.5
 mmHg, optional per-sensor dropouts. `default_demo_scenario()` = the scripted
-night: settle left → flip right at t=35 s → supine at t=130 s → back left at
+night: settle left → flip right at t=60 s → supine at t=130 s → back left at
 t=190 s → end t=260 s.
 **Accept:** side maps show the shoulder as the dominant cephalad peak; supine
 maps are left/right symmetric; transitions produce intermediate maps; tests green.

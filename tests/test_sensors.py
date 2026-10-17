@@ -49,7 +49,7 @@ def _argmax_xy(pmap: PressureMap) -> tuple[float, float]:
 
 def test_default_scenario_structure():
     sc = default_demo_scenario()
-    assert [p.t for p in sc.poses] == [0.0, 35.0, 130.0, 190.0, 260.0]
+    assert [p.t for p in sc.poses] == [0.0, 60.0, 130.0, 190.0, 260.0]
     assert [p.posture for p in sc.poses] == [
         Posture.LEFT_SIDE, Posture.RIGHT_SIDE, Posture.SUPINE,
         Posture.LEFT_SIDE, Posture.LEFT_SIDE,
@@ -65,7 +65,7 @@ def test_pose_at_static_segments():
     p0 = sc.pose_at(0.0)                       # first pose active from t=0
     assert (p0.posture, p0.label) == (Posture.LEFT_SIDE, "settle_left")
     assert p0.shoulder_xy_cm == (28.0, 32.0)
-    p1 = sc.pose_at(50.0)
+    p1 = sc.pose_at(90.0)
     assert (p1.posture, p1.label) == (Posture.RIGHT_SIDE, "flip_right")
     assert p1.shoulder_xy_cm == (28.0, 108.0)
     p2 = sc.pose_at(150.0)
@@ -75,27 +75,27 @@ def test_pose_at_static_segments():
 
 def test_pose_at_transition_midpoint():
     sc = default_demo_scenario()
-    mid = sc.pose_at(35.0)                      # exact midpoint of the window
+    mid = sc.pose_at(60.0)                      # exact midpoint of the window
     assert mid.posture is Posture.RIGHT_SIDE    # s == 0.5 -> new posture
     assert mid.label == "moving"
     assert mid.shoulder_xy_cm == pytest.approx((28.0, 70.0))
     assert mid.head_xy_cm == pytest.approx((15.0, 70.0))
     assert mid.hip_xy_cm == pytest.approx((95.0, 70.0))
     # early half of the window: old posture still rules, keypoints lerping
-    early = sc.pose_at(33.0)
+    early = sc.pose_at(58.0)
     assert early.posture is Posture.LEFT_SIDE
     assert early.label == "moving"
     assert 32.0 < early.shoulder_xy_cm[1] < 70.0
     # continuity at the window edges
-    assert sc.pose_at(32.0).label == "moving"
-    assert sc.pose_at(32.0).shoulder_xy_cm == pytest.approx((28.0, 32.0))
-    assert sc.pose_at(31.9).label == "settle_left"
+    assert sc.pose_at(57.0).label == "moving"
+    assert sc.pose_at(57.0).shoulder_xy_cm == pytest.approx((28.0, 32.0))
+    assert sc.pose_at(56.9).label == "settle_left"
 
 
 def test_pose_at_keypoints_blend_monotonically():
     sc = default_demo_scenario()
     ys = [sc.pose_at(t).shoulder_xy_cm[1]
-          for t in (32.0, 33.5, 35.0, 36.5, 38.0)]
+          for t in (57.0, 58.5, 60.0, 61.5, 63.0)]
     assert ys[0] == pytest.approx(32.0)
     assert ys[-1] == pytest.approx(108.0)
     assert all(a < b for a, b in zip(ys, ys[1:]))
@@ -145,13 +145,13 @@ def test_side_shoulder_peak_in_range():
     """Pinned: max pressure within 10 cm of shoulder_xy lands in [70, 100]."""
     sc = default_demo_scenario()
     sleeper = SimulatedSleeper(sc)              # default noise 1.5, seed 7
-    for t in (20.0, 60.0):
+    for t in (20.0, 90.0):
         pose = sc.pose_at(t)
         pmap = sleeper.pressure_map(t)
         peak = _peak_near(pmap, pose.shoulder_xy_cm, radius_cm=10.0)
         assert 70.0 <= peak <= 100.0
     assert sc.pose_at(20.0).shoulder_xy_cm[1] < 50.0   # LEFT hugs left edge
-    assert sc.pose_at(60.0).shoulder_xy_cm[1] > 90.0   # RIGHT hugs right edge
+    assert sc.pose_at(90.0).shoulder_xy_cm[1] > 90.0   # RIGHT hugs right edge
 
 
 def test_shoulder_is_dominant_peak():
@@ -189,7 +189,7 @@ def test_transition_map_blobs_displaced():
     sc = default_demo_scenario()
     sleeper = SimulatedSleeper(sc, noise_mmhg=0.0, seed=7)
     before = sleeper.pressure_map(20.0)         # settled on the left
-    mid = sleeper.pressure_map(35.0)            # mid-flip left -> right
+    mid = sleeper.pressure_map(60.0)            # mid-flip left -> right
 
     # the dominant blob sits at the lerped midpoint, not at either end
     x, y = _argmax_xy(mid)

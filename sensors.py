@@ -313,7 +313,7 @@ def default_demo_scenario() -> SleepScenario:
         BodyPose(t=0.0, posture=Posture.LEFT_SIDE,
                  shoulder_xy_cm=(28.0, 32.0), head_xy_cm=(15.0, 30.0),
                  hip_xy_cm=(95.0, 34.0), label="settle_left"),
-        BodyPose(t=35.0, posture=Posture.RIGHT_SIDE,
+        BodyPose(t=60.0, posture=Posture.RIGHT_SIDE,
                  shoulder_xy_cm=(28.0, 108.0), head_xy_cm=(15.0, 110.0),
                  hip_xy_cm=(95.0, 106.0), label="flip_right"),
         BodyPose(t=130.0, posture=Posture.SUPINE,
