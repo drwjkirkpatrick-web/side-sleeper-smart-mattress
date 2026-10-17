@@ -17,17 +17,17 @@ waking the sleeper.
 
 ### Done
 - [x] Ten build prompts authored (`PROMPTS.md`)
-- [x] P1 shared domain core: `core.py` (geometry, PressureMap, Landmarks,
-      MoveState, CraterPlan, CellTarget, SafetyVerdict, EngineFrame,
-      MattressConfig, pressure→height model) + `tests/test_core.py`
+- [x] P1 shared domain core: `core.py` + `tests/test_core.py` (12 tests)
+- [x] Wave 1 (6 parallel subagents, one file each): sensors.py, detection.py,
+      tracker.py, zones.py, controller.py, safety.py (+ tests) — 87 tests,
+      re-verified by parent; commit fcb0e33
+- [x] P8 engine.py (parent-owned integration hub) + tests/test_engine.py
+      — 9 integration tests; commit 2954607; full suite 108/108 green
 
 ### In Progress
-- [ ] Wave 1 (parallel subagents, one file each): sensors.py, detection.py,
-      tracker.py, zones.py, controller.py, safety.py (+ per-module tests)
+- [ ] P9 cli.py + visualizer (subagent running)
 
 ### Not Started
-- [ ] P8 engine.py (parent-owned integration hub)
-- [ ] P9 cli.py + visualizer (subagent)
 - [ ] P10 e2e tests + README
 - [ ] Final commit; GitHub push (Walker pushes `origin main`)
 
@@ -43,6 +43,8 @@ waking the sleeper.
 | Head-guard: head cells never lowered | shoulder drop brings neck to neutral on the EXISTING pillow | 2026-10-17 |
 | Deadband gates only NEW adjustments; ramps always complete | prevents oscillation without stalling full transitions | 2026-10-17 |
 | Fail-safe bypasses the slow ramp (uniform base) | safety beats sleep preservation | 2026-10-17 |
+| Demo scenario flip moved t=35 → t=60 s | first unload needs gate 6 s + ramp 40 s ≈ 46 s; the old boundary always interrupted it mid-ramp | 2026-10-17 |
+| Engine resyncs SlowController after fail-safe | fail_safe_pressures() is a pure accessor (P6 note); rebuild with initial=applied so later ramps start from reality | 2026-10-17 |
 | Sim body model is open-loop (maps don't respond to cell state) | v1 scope; real hardware closes the loop via the sensor grid | 2026-10-17 |
 
 ## 4. Blockers & Risks
@@ -52,7 +54,7 @@ waking the sleeper.
   fallback: parent writes the missing file itself (subagent-batch-production).
 
 ## 5. Next Step (only ONE)
-> **Next:** Integrate wave-1 modules when they land, then build `engine.py`.
+> **Next:** Integrate cli.py when it lands, then P10 e2e + README, final commit.
 
 ## 6. Environment & Tooling Notes
 - Runtime: project venv `.venv/` — run everything with `.venv/bin/python`
@@ -65,6 +67,10 @@ waking the sleeper.
 ## 7. Recent Session Log
 - 2026-10-17: Project scaffolded; PROMPTS.md + core.py + core tests green;
   wave 1 (6 module subagents) dispatched.
+- 2026-10-17: Wave 1 landed (all 6 first-run green); parent re-verified 99/99
+  on disk and committed. P8 engine built by parent; scenario flip timing
+  fixed 35→60 s after engine tests exposed the interrupted first unload;
+  108/108 green, committed. P9 CLI child dispatched.
 
 ## 8. References
 - Plan / prompt list: `PROMPTS.md` (the ten prompts ARE the plan)
