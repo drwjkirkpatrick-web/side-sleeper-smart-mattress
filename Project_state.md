@@ -25,11 +25,13 @@ waking the sleeper.
       — 9 integration tests; commit 2954607; full suite 108/108 green
 
 ### In Progress
-- [ ] P9 cli.py + visualizer (subagent running)
+(none — build complete)
 
-### Not Started
-- [ ] P10 e2e tests + README
-- [ ] Final commit; GitHub push (Walker pushes `origin main`)
+### Done (added)
+- [x] P9 cli.py + visualizer (subagent, first-run green; parent re-verified
+      121/121) — demo/run/calibrate/doctor, ASCII renderers, CSV+JSONL logs
+- [x] P10 e2e night test + README (Phosphorus voice) — 129/129 green
+- [ ] GitHub push (Walker pushes `origin main`; remote repo not yet created)
 
 ## 3. Architecture & Key Decisions
 
@@ -54,7 +56,7 @@ waking the sleeper.
   fallback: parent writes the missing file itself (subagent-batch-production).
 
 ## 5. Next Step (only ONE)
-> **Next:** Integrate cli.py when it lands, then P10 e2e + README, final commit.
+> **Next:** Walker pushes to GitHub (create remote repo on drwjkirkpatrick-web, add origin, push `main`).
 
 ## 6. Environment & Tooling Notes
 - Runtime: project venv `.venv/` — run everything with `.venv/bin/python`
@@ -71,6 +73,11 @@ waking the sleeper.
   on disk and committed. P8 engine built by parent; scenario flip timing
   fixed 35→60 s after engine tests exposed the interrupted first unload;
   108/108 green, committed. P9 CLI child dispatched.
+- 2026-10-17: P9 CLI landed + verified (121/121). P10: e2e night suite added
+  (spatial-isolation invariant tightened to landed frames after a real
+  finding — old-side cells legitimately re-inflate in place mid-transition);
+  README written in Phosphorus voice. Final: 129/129 green, all ten prompts
+  executed. Ready for GitHub push.
 
 ## 8. References
 - Plan / prompt list: `PROMPTS.md` (the ten prompts ARE the plan)
