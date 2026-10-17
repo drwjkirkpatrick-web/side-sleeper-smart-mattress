@@ -1,8 +1,8 @@
 # Project State: side-sleeper-smart-mattress
 
 > **Last updated:** 2026-10-17
-> **Current phase:** build
-> **Overall health:** green
+> **Current phase:** done (awaiting push)
+> **Overall health:** green — build complete, ready to push
 
 ---
 
@@ -31,7 +31,9 @@ waking the sleeper.
 - [x] P9 cli.py + visualizer (subagent, first-run green; parent re-verified
       121/121) — demo/run/calibrate/doctor, ASCII renderers, CSV+JSONL logs
 - [x] P10 e2e night test + README (Phosphorus voice) — 129/129 green
-- [ ] GitHub push (Walker pushes `origin main`; remote repo not yet created)
+- [ ] `git push -u origin main` (remote repo CREATED: drwjkirkpatrick-web/
+      side-sleeper-smart-mattress, description + 9 topics set via gh;
+      origin = SSH alias github.com-hermes; Walker pushes)
 
 ## 3. Architecture & Key Decisions
 
@@ -56,7 +58,7 @@ waking the sleeper.
   fallback: parent writes the missing file itself (subagent-batch-production).
 
 ## 5. Next Step (only ONE)
-> **Next:** Walker pushes to GitHub (create remote repo on drwjkirkpatrick-web, add origin, push `main`).
+> **Next:** Walker runs `git push -u origin main` — repo, description, topics, and origin are ready.
 
 ## 6. Environment & Tooling Notes
 - Runtime: project venv `.venv/` — run everything with `.venv/bin/python`
